@@ -106,6 +106,8 @@ export const supabaseBackend = {
         saveSession(data);
         return { ok: true };
       } catch (err) {
+        // Supabase says "email_not_confirmed" when the passcode is right but the account was never confirmed.
+        if (err.detail?.includes('email_not_confirmed')) throw new ApiError('unconfirmed');
         if (err.code === 'failed' || err.code === 'session') throw new ApiError('wrong');
         throw err;
       }

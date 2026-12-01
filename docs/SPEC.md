@@ -74,7 +74,8 @@ one route.
 - Installable to home screen (PWA).
 
 **Admin page** (`/admin`, login required):
-- **Login:** a single "Admin passcode" field (separate from the student passcode). Stays logged in on her device
+- **Login:** a single "Admin passcode" field (separate from the student passcode), with an eye button to show what was
+  typed (also on the student passcode box). If the passcode is right but the Supabase account isn't confirmed, it says so. Stays logged in on her device
   until she logs out or the session expires.
 - **Header:** "View student page" and "Log out", stacked on phones ([D-033](DECISIONS.md#d-033)).
 - **Section tabs** (Alerts, Hours, Timetable, Passcodes) stick to the top of the screen and highlight the section

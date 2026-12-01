@@ -3,6 +3,7 @@
 import { config } from '../config.js';
 import { api } from './api.js';
 import { loadStrings, t } from './i18n.js';
+import { addRevealButtons } from './reveal.js';
 import {
   cyprusNow, agoText, inServiceHours, normaliseTime, toMinutes, cyprusLocalToIso, formatWhen,
 } from './time.js';
@@ -103,6 +104,7 @@ function setUpLogin() {
       await reload($('panel').hidden);
     } catch (err) {
       error.textContent = err.code === 'wrong' ? t('admin.loginWrong')
+        : err.code === 'unconfirmed' ? t('admin.loginUnconfirmed')
         : err.code === 'rate_limited' ? t('admin.loginTooMany', { min: Math.max(1, Math.ceil(err.retryAfter / 60)) })
           : t('admin.loginNetwork');
       error.hidden = false;
@@ -713,6 +715,7 @@ async function start() {
     $('admin-loading').textContent = 'Can’t load the page text. Check your connection and reload.';
     return;
   }
+  addRevealButtons();
   setUpLogin();
   setUpAlertForm();
   setUpSwitch();

@@ -3,6 +3,7 @@
 import { config, demoMode } from '../config.js';
 import { api } from './api.js';
 import { loadStrings, t } from './i18n.js';
+import { addRevealButtons } from './reveal.js';
 import { cyprusNow, agoText, fromMinutes, nextServiceStartText, formatWhen } from './time.js';
 import { todaysRuns, nextRun, tripsForDay, runTimes, firstDeparture } from './timetable.js';
 
@@ -396,6 +397,7 @@ async function start() {
     return;
   }
 
+  addRevealButtons();
   initMap();
   restoreSavedData();
   if (state.data) renderAll();

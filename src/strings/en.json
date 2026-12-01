@@ -43,6 +43,8 @@
   "pass.changed": "The passcode has changed. Enter the new one from the registrar's email.",
   "pass.tooMany": "Too many wrong passcodes from this network. Try again in {min} min.",
   "pass.forget": "Forget passcode on this device",
+  "pass.show": "Show passcode",
+  "pass.hide": "Hide passcode",
 
   "next.toCampus": "To campus",
   "next.toDorms": "To dorms",
@@ -112,6 +114,7 @@
   "admin.loginLabel": "Admin passcode",
   "admin.loginSubmit": "Log in",
   "admin.loginWrong": "That admin passcode isn't right.",
+  "admin.loginUnconfirmed": "The passcode is right, but the admin account isn't confirmed yet. Confirm it in Supabase (Authentication → Users).",
   "admin.loginTooMany": "Too many attempts. Try again in {min} min.",
   "admin.sessionExpired": "You've been logged out. Log in again — your unsaved changes are still on the page.",
   "admin.saveFailed": "Not saved — check your connection and try again. Your changes are still on the page.",

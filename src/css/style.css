@@ -138,6 +138,15 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, a:focus-visible {
   outline: 3px solid rgb(132 1 50 / 0.3); outline-offset: 1px; border-color: var(--maroon);
 }
 textarea { min-height: 88px; resize: vertical; }
+/* Eye button inside passcode boxes (show / hide what was typed). */
+.reveal-wrap { position: relative; }
+.reveal-wrap input { padding-right: 48px; }
+.reveal-btn {
+  position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 44px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 0.5rem;
+}
+.reveal-btn:focus-visible { outline: 3px solid rgb(132 1 50 / 0.3); }
 /* Keep every box inside its container. iPhones give date/time boxes a built-in minimum
    width and centre their text, which made them stick out of the cards. */
 input, select, textarea { min-width: 0; max-width: 100%; }
