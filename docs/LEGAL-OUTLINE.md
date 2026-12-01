@@ -104,8 +104,8 @@ bus information service (pilot)"*.
 2. **What the project is:** a website showing the shuttle timetable, alerts, and the live bus location to students
    with a passcode. Give the address.
 3. **What the university permits:**
-   - fitting a small portable GPS tracker in **[vehicle: AUB electric bus, plate …]**, battery or USB powered, with
-     no wiring changes;
+   - fitting a small GPS tracker in **[vehicle: AUB electric bus, plate …]**, powered from the bus's 12/24 V supply
+     (e.g. a socket) through a small converter, with a backup battery; no permanent changes to the bus;
    - using the bus's position as described in §0;
    - distribution of the student passcode by the **Registrar**;
    - the transport coordinator acting as **admin** (timetable, alerts, switching tracking off).

@@ -244,15 +244,18 @@ from TinyTronics (NL), with batteries, antennas and accessories. Set-up and firm
 | Network | 4G LTE Cat-1 (SIM7670G modem). Bands include B3, B7, B20, B38 — the bands used in Cyprus |
 | Positioning | GPS, Galileo, GLONASS, BeiDou |
 | SIM | Nano-SIM, data-only plan from a Cypriot operator |
-| Power | One 18650 Li-ion cell (bought separately) + USB-C (5 V) for charging / continuous power |
+| Power | From the bus's 12/24 V supply through a **DC-DC buck converter** (10.5–30 V in, USB out, 3 A; TinyTronics 004122) into the board's USB-C; an 18650 cell in the holder as backup (check one is fitted) |
+| Enclosure | 3D-printed white case with a USB-C opening and a clip mount, made by the team |
 | Antennas | External LTE and GNSS antennas on IPEX/uFL connectors (check whether included; buy if not) |
 | Reporting | Position every ~10–20 s while in service hours; sleeps otherwise |
 | Firmware | Arduino (ESP32), written/configured by the team; sends HTTPS POST with a secret key |
 
 Requirements that still apply to the setup:
-- **Portable**: not wired into the bus, so it can move to the new bus and be removed when the bus is rented out.
-- **Power plan** for a full service day (see [D-015](DECISIONS.md#d-015)): a single 18650 is likely **not** enough
-  for a whole day with 4G + GPS running; use a USB power source on the bus or a power bank.
+- **Easy to remove**: powered from the bus's supply (e.g. a 12/24 V socket) through the converter, but not built in,
+  so it can move to the new bus and be removed when the bus is rented out. Mention the power connection in the
+  permission letter (LEGAL-OUTLINE §4).
+- **Power plan:** the converter powers it all day from the bus; the 18650 covers short gaps (engine off at a
+  stop). A single cell alone would likely not last a full day with 4G + GPS.
 - **Heat**: must not sit in direct sun (e.g. on the dashboard) — Li-ion cells must not be charged above ~45 °C.
 - Enclosure with a view of the sky (e.g. high near a side window), secured so it doesn't slide.
 - **Spare:** buy a second board if budget allows.
