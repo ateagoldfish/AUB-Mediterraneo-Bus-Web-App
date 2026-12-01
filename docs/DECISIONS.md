@@ -51,6 +51,7 @@
 | [D-035](#d-035) | Project email is dormshuttle@proton.me | Decided (domain part replaced by D-036) |
 | [D-036](#d-036) | Free Cloudflare address, no domain bought | Decided |
 | [D-037](#d-037) | Legal document outlines; clear the stored position when it's stale | Decided |
+| [D-038](#d-038) | Old wrong-passcode records deleted on schedule, not only on the next attempt | Proposed |
 
 ---
 
@@ -562,3 +563,15 @@
   stale one cleared, cleared while off, visitors can't run it).
 - **Also noted:** wrong-passcode attempts store the visitor's network (IP) address for 20 minutes, which counts as
   personal data and is now listed in the outline.
+
+<a id="d-038"></a>
+## D-038 — Old wrong-passcode records deleted on schedule, not only on the next attempt
+- **Date:** 2026-12-01 · **Status:** Proposed (run the updated `supabase/cleanup.sql` once in Supabase)
+- **Problem found while the privacy notice was being written:** wrong-passcode records (network/IP addresses) were
+  deleted only when someone next typed a passcode. With nobody using the site overnight, a record could stay for
+  hours, so "kept for 20 minutes" wasn't strictly true.
+- **Decision:** the clean-up job (D-037, every 5 minutes) also deletes these records once they're 20 minutes old,
+  so they're kept at most about 25 minutes. Tested on a local database; running the file again is safe (it replaces
+  the function and the schedule).
+- **Also clarified in the outline:** only wrong attempts are recorded, never correct ones. Timetable, alerts and
+  service hours are university operational data, not personal data, as long as alert messages don't name people.

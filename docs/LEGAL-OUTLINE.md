@@ -20,11 +20,11 @@ _Last updated: 2026-12-01_
 | Tracker battery level and "last seen" time | Device | Same database | Latest value only | Overwritten each report |
 | "Left stop X at time T" note | Driver (indirectly) | Same row as the position | Minutes (until the next stop is reached) | Overwritten constantly; cleared when tracking stops |
 | Travel-time averages per pair of stops, plus trip count | Not linked to any person or day | Same database | Until reset by the admin, or at handover | No individual trips are ever stored |
-| Network (IP) address of **wrong** passcode attempts | Student's network (shared Wi-Fi) | Same database | **20 minutes** | Deleted automatically; also when the admin presses "Unblock now" or changes the passcode |
+| Network (IP) address of **wrong** passcode attempts (correct ones are not recorded) | Student's network (shared Wi-Fi) | Same database | **20 minutes** (a job runs every 5 min, so at most 25) | Deleted automatically by `supabase/cleanup.sql` (D-038); also when the admin presses "Unblock now" or changes the passcode |
 | Student passcode (entered by the student) | — | **Only on the student's own phone** (browser storage); checked by the server, never stored there | Until the student taps "Forget passcode" or clears browser data | Student controls it |
 | Last downloaded timetable and alerts (offline copy) | — | Student's own phone | Until the next download replaces it | Student controls it |
 | Admin login (project email + passcode) | Admin account, not a person's details | Supabase login service; password stored scrambled (hashed) | While the account exists | At handover / deletion |
-| Timetable, alerts, service hours | No personal data | Same database | Alerts: until their end time or cleared; the rest until changed | Admin |
+| Timetable, alerts, service hours (university operational data) | No personal data, as long as alert messages don't name people. The admin should avoid that. | Same database | Alerts: hidden after their end time and kept until cleared; the rest until changed | Admin |
 | Technical request logs (IP address, browser type) | Every visitor | Cloudflare (hosting) and Supabase (database) | Per their own policies, typically days | Automatically by the provider |
 | Map images request (IP address) | Every visitor who opens the map | OpenStreetMap (later possibly CARTO, D-034) | Per their policies | — |
 
