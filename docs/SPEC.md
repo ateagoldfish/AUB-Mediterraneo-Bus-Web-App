@@ -4,7 +4,7 @@
 > It only ever describes the **present state**. When something changes, edit it in place; the reasoning and history
 > belong in [`DECISIONS.md`](DECISIONS.md). Items marked **(proposed)** are not yet confirmed — see the linked decision.
 
-_Last updated: 2026-11-13_
+_Last updated: 2026-12-01_
 
 ---
 
@@ -270,7 +270,8 @@ Requirements that still apply to the setup:
   ([D-028](DECISIONS.md#d-028)).
 - The bus's position is treated as the **driver's personal data**: consent from the driver(s) is required before going
   live.
-- **Only the latest position is stored**; no movement history.
+- **Only the latest position is stored**; no movement history. With `supabase/cleanup.sql` (D-037) it is also cleared
+  within 5 minutes once older than 15 minutes, outside service hours, or while tracking is off.
 - The live position is shown **only during service hours** and **never while live tracking is switched off** (e.g. bus rented out)
   ([D-005](DECISIONS.md#d-005), [D-012](DECISIONS.md#d-012)). Outside service hours the device stops sending.
   The site itself is available 24/7.
@@ -324,7 +325,8 @@ page code. Adding a language later means copying that file and translating it. S
 ### Permissions in writing (to ask about)
 
 The dean agreed verbally (2026-10-22). Before going live, get written agreement — even a short signed note or email
-— so there is a record. Draft documents to prepare (D-029):
+— so there is a record. Draft documents to prepare (D-029); what each must say is outlined in
+[`LEGAL-OUTLINE.md`](LEGAL-OUTLINE.md):
 
 - [ ] **University** (dean / Data Protection Officer): approval of the project as described — passcode-protected
       live location, no student data, only the latest position stored, tracking only in service hours, pause

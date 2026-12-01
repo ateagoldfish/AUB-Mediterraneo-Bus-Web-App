@@ -2,10 +2,64 @@
 
 How the tracker (LilyGO T-SIM7670G, D-015) sends the bus position. Everything is one HTTPS request.
 
+## Connecting it: step by step
+
+Work through these in order; each step proves one piece before adding the next.
+
+**0. Before you start (5 min, on the website)**
+- The Supabase project must be **active**. Free projects pause after about a week without activity; in the Supabase
+  dashboard, press **Restore** if it says paused. Once the tracker reports regularly, it stays awake.
+- Admin page → **Hours**: set service hours that include *now*, or every report answers `tracking: false` and
+  nothing appears on the map.
+- Admin page → **Live tracking** is **ON**.
+- The person programming the tracker needs three values:
+  - the address `https://iktqbnnzhdcmyxwuugre.supabase.co/rest/v1/rpc/report_position`;
+  - the **publishable key** (public, in `src/config.js`);
+  - the **tracker key**, the exact text used in SETUP.md step 4. It is secret: send it privately and never put it in
+    this repository. If nobody kept it, set a new one with the same SQL.
+
+**1. Test the server from a laptop (2 min).** Use the `curl` command under "Test it without the tracker" below,
+from Terminal on a Mac. Expected answer: `{"tracking" : true, ...}`. Then open the student page, enter the
+passcode, and the bus should appear at Tepak Dorms. The admin page should say "Tracker reported … ago". If this
+doesn't work, the problem is in the settings, not the tracker. See "Troubleshooting".
+
+**2. Get the board online.** Start from LilyGO's own examples in the
+[LilyGo-Modem-Series](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series) repository, with the board set to
+**T-SIM7670G-S3** (the plain and "Standard" versions have different pins, so pick the one you have). First run
+their network example with the SIM's **APN** (from the SIM operator) and check it connects.
+
+**3. Get a GPS fix.** Run their GPS example (`modem.enableGPS()`, then read latitude, longitude, speed and
+direction). Do this **outdoors or by a window**: a first fix can take a few minutes, and it rarely works indoors.
+
+**4. Send one report.** Use their HTTPS **POST** example, changed to send the request under "The request" below,
+with the two headers `apikey` and `Content-Type: application/json`. Print the answer on the serial monitor;
+it should match step 1.
+- If the server answers **401** ("No API key found"), the modem didn't send the `apikey` header. Some SIMCom
+  firmware drops custom headers. Try adding the key to the address instead:
+  `…/rpc/report_position?apikey=<publishable key>`. This is not yet confirmed: test it with curl first (step 1)
+  once the project is restored.
+
+**5. Put it in a loop.**
+```
+setup:  start modem → connect to the network (APN) → turn GPS on
+loop:   read GPS (if no fix: lat/lng = null)
+        read battery → percent (18650: about 4.2 V = 100 %, 3.3 V = 0 %; the board's examples show how to read it)
+        send the report
+        if answer has next_report_seconds → wait that long (10 s while tracking, 300 s otherwise;
+                                            during the 300 s it may sleep to save battery)
+        if 401/403 → wrong keys: wait 5 min, don't hammer the server
+        if no network / 5xx → wait 30 s, then 60, 120 … up to 5 min
+```
+
+**6. Desk test → walk test → bus.** Leave it running for an hour at a window and watch the admin page (last seen,
+battery). Then carry it between two stops and check the map follows, and that "Travel times" counts a trip if you
+go from one stop to another. Only then mount it on the bus: high near a side window with a view of the sky, out of
+direct sun (heat, D-015), secured so it can't slide.
+
 ## The request
 
 ```
-POST https://<project>.supabase.co/rest/v1/rpc/report_position
+POST https://iktqbnnzhdcmyxwuugre.supabase.co/rest/v1/rpc/report_position
 apikey: <anon / publishable key>          (the same public key as in src/config.js)
 Content-Type: application/json
 
@@ -45,15 +99,26 @@ anything for this — just keep reporting every ~10 s while tracking.
 
 ## Test it without the tracker
 
-From any computer, during service hours (replace the three values):
+From any computer, during service hours (replace the tracker key):
 
 ```
-curl -X POST "https://<project>.supabase.co/rest/v1/rpc/report_position" \
-  -H "apikey: <public key>" -H "Content-Type: application/json" \
+curl -X POST "https://iktqbnnzhdcmyxwuugre.supabase.co/rest/v1/rpc/report_position" \
+  -H "apikey: sb_publishable_rwnJp_UfY78nMDSFROb3jQ_althKJEv" -H "Content-Type: application/json" \
   -d '{"device_key":"<tracker key>","lat":34.776953,"lng":32.434246,"battery":90}'
 ```
 
 The bus should appear at Tepak Dorms on the student page (after entering the passcode).
+
+## Troubleshooting
+
+| What you see | Likely cause |
+|---|---|
+| `401` / "No API key found" | The `apikey` header is missing (see step 4) |
+| `403` / "invalid device key" | The tracker key doesn't match the one set in SETUP.md step 4 |
+| `{"tracking": false}` | Outside service hours, or Live tracking switched OFF in the admin page |
+| Admin says "reported" but no bus on the map | No GPS fix (lat/lng sent as null), or you're outside service hours |
+| No connection at all | APN, SIM credit/data, antenna not attached, or the Supabase project is paused |
+| Bus jumps around | Weak GPS (indoors, metal roof); move the tracker closer to a window |
 
 ## Practical notes
 

@@ -50,6 +50,7 @@
 | [D-034](#d-034) | English map labels via CARTO (free key) | Open |
 | [D-035](#d-035) | Project email is dormshuttle@proton.me | Decided (domain part replaced by D-036) |
 | [D-036](#d-036) | Free Cloudflare address, no domain bought | Decided |
+| [D-037](#d-037) | Legal document outlines; clear the stored position when it's stale | Proposed |
 
 ---
 
@@ -545,3 +546,19 @@
     the second visit broke (e.g. "Privacy" failed). **Fixed** in `sw.js`, which now saves a redirect-free copy;
     tested on a local server that redirects the same way.
   - Wrong links show Cloudflare's plain "not found" page instead of ours — left for later (e.g. at handover).
+
+<a id="d-037"></a>
+## D-037 — Legal document outlines; clear the stored position when it's stale
+- **Date:** 2026-12-01 · **Status:** Proposed (the clean-up job needs running once in Supabase)
+- **Context:** The team is writing the privacy notice, terms, disclaimer, a university permission letter and a driver
+  consent note, in their own words (D-029). They need an exact account of what is collected, where it's kept and
+  when it's deleted.
+- **Decision:** `docs/LEGAL-OUTLINE.md` lists the facts (data, storage, retention, roles) and what each document
+  should cover. It's an outline, not legal advice; the DPO should review the final documents.
+- **Gap found while writing it:** if the tracker is switched off or loses power mid-service, its last position stayed
+  in the database (never shown) until it reported again, which is awkward to explain in a privacy notice.
+  `supabase/cleanup.sql` adds a job (pg_cron, every 5 min) that clears the stored position once it's older than
+  15 minutes, outside service hours, or while tracking is off. Tested on a local database (fresh position kept,
+  stale one cleared, cleared while off, visitors can't run it).
+- **Also noted:** wrong-passcode attempts store the visitor's network (IP) address for 20 minutes, which counts as
+  personal data and is now listed in the outline.
