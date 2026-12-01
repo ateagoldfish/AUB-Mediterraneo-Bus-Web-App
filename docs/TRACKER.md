@@ -35,9 +35,9 @@ direction). Do this **outdoors or by a window**: a first fix can take a few minu
 with the two headers `apikey` and `Content-Type: application/json`. Print the answer on the serial monitor;
 it should match step 1.
 - If the server answers **401** ("No API key found"), the modem didn't send the `apikey` header. Some SIMCom
-  firmware drops custom headers. Try adding the key to the address instead:
-  `…/rpc/report_position?apikey=<publishable key>`. This is not yet confirmed: test it with curl first (step 1)
-  once the project is restored.
+  firmware drops custom headers. Put the key in the address instead:
+  `…/rpc/report_position?apikey=<publishable key>`. **Confirmed to work** (tested 2026-12-01); then only the
+  `Content-Type` header is needed.
 
 **5. Put it in a loop.**
 ```

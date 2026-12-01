@@ -50,7 +50,7 @@
 | [D-034](#d-034) | English map labels via CARTO (free key) | Open |
 | [D-035](#d-035) | Project email is dormshuttle@proton.me | Decided (domain part replaced by D-036) |
 | [D-036](#d-036) | Free Cloudflare address, no domain bought | Decided |
-| [D-037](#d-037) | Legal document outlines; clear the stored position when it's stale | Proposed |
+| [D-037](#d-037) | Legal document outlines; clear the stored position when it's stale | Decided |
 
 ---
 
@@ -549,7 +549,7 @@
 
 <a id="d-037"></a>
 ## D-037 — Legal document outlines; clear the stored position when it's stale
-- **Date:** 2026-12-01 · **Status:** Proposed (the clean-up job needs running once in Supabase)
+- **Date:** 2026-12-01 · **Status:** Decided — clean-up job installed in Supabase on 2026-12-01 (visitors can't run it; checked)
 - **Context:** The team is writing the privacy notice, terms, disclaimer, a university permission letter and a driver
   consent note, in their own words (D-029). They need an exact account of what is collected, where it's kept and
   when it's deleted.
