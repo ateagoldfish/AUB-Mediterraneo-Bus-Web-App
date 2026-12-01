@@ -59,7 +59,7 @@ one route.
 
 ## 5. Features
 
-### 5.1 Minimum version (must have by 1 December)
+### 5.1 Minimum version (must have by 8 December)
 
 **Student page** (single page, mobile-first):
 - Alert banner at the top when an alert is active (e.g. "Delayed ~15 min", "08:30 departure cancelled").
@@ -311,7 +311,7 @@ page code. Adding a language later means copying that file and translating it. S
 | Week of 9 Nov | Supabase, admin page, alerts, passcode, pause switch |
 | Week of 16 Nov | Tracker connected end-to-end (or phone stand-in if the device is late) |
 | Week of 23 Nov | Tracker on the bus; pilot with a few students; fixes |
-| **1 Dec** | **Deadline** — working system + handover guide |
+| **8 Dec** | **Deadline** (moved from 1 Dec) — working system + handover guide |
 
 ## 13. Facts still to collect
 

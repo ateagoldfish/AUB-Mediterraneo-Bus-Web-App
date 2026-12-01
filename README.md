@@ -3,7 +3,7 @@
 A simple website for AUB Mediterraneo students: the campus–dorms shuttle bus's live location (behind a passcode),
 the timetable and current delays/changes, all in one place instead of scattered across emails.
 
-University semester project (Industrial Engineering), due 1 December 2026. Not an official university service.
+University semester project (Industrial Engineering), due 8 December 2026. Not an official university service.
 
 ## Try it
 
