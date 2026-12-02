@@ -2,6 +2,38 @@
 
 How the tracker (LilyGO T-SIM7670G, D-015) sends the bus position. Everything is one HTTPS request.
 
+## Installing the program (`tracker/dorm-shuttle-tracker/`)
+
+The repository has a ready program for the LilyGO T-SIM7670G-S3 (the "with 18650 battery holder" version, not
+"Standard"), built from LilyGO's own examples. It hasn't been compiled or run yet, so expect a round of small fixes
+from what it prints.
+
+**Once (about 15 min):**
+1. Install **Arduino IDE** (arduino.cc/en/software).
+2. In Arduino IDE: **Tools → Board → Boards Manager**, search **esp32**, install **"esp32 by Espressif Systems"**.
+3. Download LilyGO's code: github.com/Xinyuan-LilyGO/LilyGo-Modem-Series, then **Code → Download ZIP**, and unzip it.
+   Copy **every folder inside its `lib` folder** into **Documents/Arduino/libraries**. When Arduino offers to
+   update these libraries, **don't**: LilyGO's versions are needed.
+
+**The program:**
+4. Download this repository (GitHub, **Code → Download ZIP**) and open `tracker/dorm-shuttle-tracker/dorm-shuttle-tracker.ino`.
+5. In the same folder, copy `secrets.example.h` to **`secrets.h`** and fill in the **tracker key** (exactly as set in
+   Supabase, no `< >`), the **SIM PIN** (`""` if the PIN lock is off) and leave the APN empty to start with.
+   `secrets.h` is never committed.
+6. **Tools** menu:
+   - Board: **ESP32S3 Dev Module**
+   - Port: the `usbmodem` one
+   - USB CDC On Boot: **Enabled**
+   - Flash Size: **16MB (128Mb)**
+   - Partition Scheme: **16M Flash (3MB APP/9.9MB FATFS)**
+   - PSRAM: **OPI PSRAM**
+7. **Upload** (→). Then open **Tools → Serial Monitor** at **115200**. It prints each step: SIM, network, mobile
+   data, GPS, and every report with the server's answer.
+
+**What the messages mean:** "SIM: ready" → "Registering … OK" → "Mobile data: on" → "Report: … HTTP 200". Any
+message that stops there says what to check (SIM activation and data, APN, keys). If a report says **HTTP 401**,
+set `KEY_IN_ADDRESS` to `true` at the top of the program and upload again.
+
 ## Connecting it: step by step
 
 Work through these in order; each step proves one piece before adding the next.
