@@ -7,7 +7,8 @@ How the tracker (LilyGO T-SIM7670G, D-015) sends the bus position. Everything is
 The program for the LilyGO T-SIM7670G-S3 (the "with 18650 battery holder" version, not "Standard") is in
 `tracker/dorm-shuttle-tracker/`, built from LilyGO's own examples with ESP32 core 2.0.17 (the version LilyGO uses).
 A ready-built copy is `tracker/firmware/dorm-shuttle-tracker.bin`, so **nothing needs installing on a laptop**.
-It compiles cleanly but hasn't run on the real board yet, so expect a round of small fixes from what it prints.
+**Tested on the real board on 2026-12-03:** SIM ready, registered on Cyta (signal 20), mobile data on, reports
+accepted (HTTP 200), GPS fix outdoors, and the bus shown live on the student map at Campus.
 
 **Install it from Chrome (no Arduino needed):**
 1. Download the file:

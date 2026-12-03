@@ -28,5 +28,6 @@ Live site: <https://dorm-shuttle.dormshuttle.workers.dev>
 
 ## Status
 
-Student and admin pages built; live on Cloudflare and connected to Supabase (13 Nov). Next: service hours and
-timetable entered by the admin, English map labels (CARTO key), tracker connection.
+Student and admin pages built; live on Cloudflare and connected to Supabase (13 Nov). Tracker programmed and
+reporting live to the map (3 Dec); permission letter signed by the dean. Next: walk test, mounting on the bus,
+timetable and service hours, English map labels (CARTO key).
