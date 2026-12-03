@@ -4,7 +4,7 @@
 // Files are served from the copy and refreshed in the background, so a new
 // version appears on the next visit after it is published.
 
-const CACHE = 'dormshuttle-v7';
+const CACHE = 'dormshuttle-v8';
 const FILES = [
   './', './index.html', './privacy.html', './404.html', './manifest.webmanifest',
   './src/config.js', './src/strings/en.json', './src/css/style.css',
@@ -13,7 +13,7 @@ const FILES = [
   './src/js/supabase-backend.js', './src/js/reveal.js',
   './src/vendor/leaflet/leaflet.js', './src/vendor/leaflet/leaflet.css',
   './src/fonts/inter-latin-wght-normal.woff2',
-  './src/img/bus.svg', './src/img/icon.svg', './src/img/icon-192.png',
+  './src/img/bus.svg', './src/img/logo.svg', './src/img/icon.svg', './src/img/icon-192.png',
 ];
 
 // Some hosts answer with a redirect (Cloudflare Workers sends privacy.html to /privacy).

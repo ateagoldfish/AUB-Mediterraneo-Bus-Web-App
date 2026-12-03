@@ -74,7 +74,7 @@ button, input, select, textarea { font: inherit; }
 }
 .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; min-width: 0; }
 .brand:hover { color: #fff; }
-.brand img { width: 40px; height: 40px; flex: none; }
+.brand-logo { width: 46px; height: 46px; flex: none; background: #fff; border-radius: 50%; padding: 3px; }
 .brand-name { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.01em; }
 .brand-tagline {
   font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; font-weight: 600;

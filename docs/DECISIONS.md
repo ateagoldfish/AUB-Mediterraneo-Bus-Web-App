@@ -52,6 +52,7 @@
 | [D-036](#d-036) | Free Cloudflare address, no domain bought | Decided |
 | [D-037](#d-037) | Legal document outlines; clear the stored position when it's stale | Decided |
 | [D-038](#d-038) | Old wrong-passcode records deleted on schedule, not only on the next attempt | Proposed |
+| [D-039](#d-039) | Logo: a shuttle driving out of a ring | Decided |
 
 ---
 
@@ -575,3 +576,17 @@
   the function and the schedule).
 - **Also clarified in the outline:** only wrong attempts are recorded, never correct ones. Timetable, alerts and
   service hours are university operational data, not personal data, as long as alert messages don't name people.
+
+<a id="d-039"></a>
+## D-039 — Logo: a shuttle driving out of a ring
+- **Date:** 2026-12-03 · **Status:** Decided (the team may still ask for small adjustments)
+- **Context:** The group proposed a detailed illustration (a coach on a road, an antenna, a satellite map, inside a
+  ring). It doesn't read at small sizes (browser tab, home-screen icon, header) and doesn't look like the university's
+  small electric shuttle.
+- **Decision:** Keep its idea, the bus **driving out of a circle**, as a flat two-tone mark in university maroon
+  (`#840132`, `#5a011f`): a small shuttle (side view) leaving a ring, with short speed lines. Three options (ring,
+  disc, front view) were compared at real sizes; the ring was chosen for its balance of light and dark and how it
+  reads at a distance.
+- **Where:** `src/img/logo.svg`, shown in a white circle in the header; `src/img/icon.svg` and the `icon-*.png` files
+  for the browser tab and home screen. The map's bus marker keeps its simple white bus glyph, which reads better
+  inside the maroon pin.

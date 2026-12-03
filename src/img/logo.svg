@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Dorm Shuttle logo (D-039): a small shuttle driving out of a ring -->
+  <circle cx="224" cy="256" r="168" fill="none" stroke="#840132" stroke-width="34"/>
+  <g stroke="#840132" stroke-width="14" stroke-linecap="round">
+    <line x1="92" y1="214" x2="108" y2="214"/>
+    <line x1="88" y1="256" x2="108" y2="256"/>
+    <line x1="92" y1="298" x2="108" y2="298"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="14" paint-order="stroke" stroke-linejoin="round">
+    <path d="M150 168 H392 Q428 168 446 198 L478 262 Q486 278 486 296 V306 Q486 326 466 326 H144 Q124 326 124 306 V194 Q124 168 150 168 Z" fill="#840132"/>
+    <circle cx="198" cy="328" r="32" fill="#5a011f"/>
+    <circle cx="412" cy="328" r="32" fill="#5a011f"/>
+  </g>
+  <circle cx="198" cy="328" r="11" fill="#ffffff"/>
+  <circle cx="412" cy="328" r="11" fill="#ffffff"/>
+  <g fill="#ffffff">
+    <rect x="150" y="192" width="70" height="56" rx="10"/>
+    <rect x="232" y="192" width="70" height="56" rx="10"/>
+    <rect x="314" y="192" width="62" height="56" rx="10"/>
+    <path d="M390 192 H404 Q418 192 426 206 L446 248 H390 Z"/>
+    <rect x="456" y="282" width="22" height="12" rx="6"/>
+  </g>
+</svg>

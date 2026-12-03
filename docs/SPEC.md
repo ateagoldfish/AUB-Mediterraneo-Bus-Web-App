@@ -367,7 +367,7 @@ The dean agreed verbally (2026-10-22). Before going live, get written agreement 
 |---|---|
 | Colours | Black `#000000`, white `#FFFFFF`, university maroon `#840132` (from the website's stylesheet, [D-020](DECISIONS.md#d-020)); dark maroon `#5A011F` for hover/pressed; light tint `#FDF2F5` for highlighted rows; slate greys for secondary text |
 | Maroon use | Header, buttons, stop markers, bus marker, links. Maroon text only on white/light backgrounds (on black it is hard to read). |
-| Logo / icon | A simple bus pictogram (own design, not the university logo), used for the header, browser tab and home-screen icon — **tentative**, the team will decide |
+| Logo / icon | `src/img/logo.svg`: a small maroon shuttle driving out of a maroon ring (D-039); white circle behind it in the header, white tile for the browser-tab and home-screen icons. The map's bus marker keeps a simple white bus glyph. |
 | Footer | "Student project — not an official university service" until the university adopts it |
 | Font | **Inter** (same as the university website), stored with the site rather than loaded from Google ([D-020](DECISIONS.md#d-020)) |
 | Style | Like aubmed.ac.cy: maroon header bar, white rounded cards with soft shadow, pill-shaped buttons, small letter-spaced uppercase section labels |
