@@ -2,37 +2,39 @@
 
 How the tracker (LilyGO T-SIM7670G, D-015) sends the bus position. Everything is one HTTPS request.
 
-## Installing the program (`tracker/dorm-shuttle-tracker/`)
+## Installing the program (`tracker/`)
 
-The repository has a ready program for the LilyGO T-SIM7670G-S3 (the "with 18650 battery holder" version, not
-"Standard"), built from LilyGO's own examples. It hasn't been compiled or run yet, so expect a round of small fixes
-from what it prints.
+The program for the LilyGO T-SIM7670G-S3 (the "with 18650 battery holder" version, not "Standard") is in
+`tracker/dorm-shuttle-tracker/`, built from LilyGO's own examples with ESP32 core 2.0.17 (the version LilyGO uses).
+A ready-built copy is `tracker/firmware/dorm-shuttle-tracker.bin`, so **nothing needs installing on a laptop**.
+It compiles cleanly but hasn't run on the real board yet, so expect a round of small fixes from what it prints.
 
-**Once (about 15 min):**
-1. Install **Arduino IDE** (arduino.cc/en/software).
-2. In Arduino IDE: **Tools → Board → Boards Manager**, search **esp32**, install **"esp32 by Espressif Systems"**.
-3. Download LilyGO's code: github.com/Xinyuan-LilyGO/LilyGo-Modem-Series, then **Code → Download ZIP**, and unzip it.
-   Copy **every folder inside its `lib` folder** into **Documents/Arduino/libraries**. When Arduino offers to
-   update these libraries, **don't**: LilyGO's versions are needed.
+**Install it from Chrome (no Arduino needed):**
+1. Download the file:
+   <https://github.com/ateagoldfish/AUB-Mediterraneo-Bus-Web-App/raw/main/tracker/firmware/dorm-shuttle-tracker.bin>
+2. Plug the tracker into the laptop with a USB-C **data** cable.
+3. In **Chrome** (Safari can't do this), open <https://espressif.github.io/esptool-js/>.
+   Set **Baudrate 115200**, click **Connect**, and pick the tracker. It's listed as "USB JTAG/serial debug
+   unit" or "usbmodem…".
+   - If it doesn't connect: unplug the tracker, **hold its BOOT button**, plug it back in, release, and try
+     Connect again. The BOOT button is on the board, so this may mean opening the case.
+4. Under **Flash Address** type **`0x0`**, choose the downloaded file, and click **Program**. Wait for "Leaving…".
+5. Click **Disconnect**, then unplug the tracker and plug it back in. This restarts it with the new program.
 
-**The program:**
-4. Download this repository (GitHub, **Code → Download ZIP**) and open `tracker/dorm-shuttle-tracker/dorm-shuttle-tracker.ino`.
-5. In the same folder, copy `secrets.example.h` to **`secrets.h`** and fill in the **tracker key** (exactly as set in
-   Supabase, no `< >`), the **SIM PIN** (`""` if the PIN lock is off) and leave the APN empty to start with.
-   `secrets.h` is never committed.
-6. **Tools** menu:
-   - Board: **ESP32S3 Dev Module**
-   - Port: the `usbmodem` one
-   - USB CDC On Boot: **Enabled**
-   - Flash Size: **16MB (128Mb)**
-   - Partition Scheme: **16M Flash (3MB APP/9.9MB FATFS)**
-   - PSRAM: **OPI PSRAM**
-7. **Upload** (→). Then open **Tools → Serial Monitor** at **115200**. It prints each step: SIM, network, mobile
-   data, GPS, and every report with the server's answer.
+**First start: save the tracker key on the board.**
+6. In Terminal: `ls /dev/cu.*` to find the port, then `screen /dev/cu.usbmodemXXXX 115200`.
+7. It prints "No tracker key saved yet" and asks for it. Type the key exactly as set in Supabase (it shows `*`
+   for each letter) and press **Enter**. It stays saved on the board, even without power; it's never in this
+   repository. To change it later, restart the tracker and type `key` + Enter within 10 seconds.
+8. Watch the messages: "SIM: ready" → "Registering … OK" → "Mobile data: on" → "Report: … HTTP 200". Any message
+   that stops there says what to check (SIM activation and data, APN, keys). To leave `screen`: `Ctrl-A`, `K`, `Y`.
 
-**What the messages mean:** "SIM: ready" → "Registering … OK" → "Mobile data: on" → "Report: … HTTP 200". Any
-message that stops there says what to check (SIM activation and data, APN, keys). If a report says **HTTP 401**,
-set `KEY_IN_ADDRESS` to `true` at the top of the program and upload again.
+**Changing the program later** needs Arduino IDE (1.8.19 is lighter) with **esp32 by Espressif Systems 2.0.17** and
+LilyGO's libraries (copy the folders in `lib` of
+[LilyGo-Modem-Series](https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series) into Documents/Arduino/libraries; don't
+let Arduino update them). Tools: Board **ESP32S3 Dev Module**, USB CDC On Boot **Enabled**, Flash Size **16MB**,
+Partition Scheme **16M Flash (3MB APP/9.9MB FATFS)**, PSRAM **OPI PSRAM**. If a report says **HTTP 401**, set
+`KEY_IN_ADDRESS` to `true` at the top of the program.
 
 ## Connecting it: step by step
 

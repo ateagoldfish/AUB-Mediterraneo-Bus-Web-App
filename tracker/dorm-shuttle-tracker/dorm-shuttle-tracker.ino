@@ -4,13 +4,18 @@
 // server (report_position). The server's answer says when to report next: every 10 s while
 // tracking, every 5 min outside service hours or while tracking is switched off.
 //
-// Before uploading: copy secrets.example.h to secrets.h (same folder) and fill it in.
-// Board setup and libraries: docs/TRACKER.md, "Installing the program".
+// The tracker key is never written in this file: on first start the tracker asks for it over
+// the USB cable and saves it on the board (see docs/TRACKER.md, "Installing the program").
 
 #define TINY_GSM_MODEM_SIM7670G
 #define TINY_GSM_RX_BUFFER 1024
 #include <TinyGsmClient.h>
-#include "secrets.h"  // TRACKER_KEY, SIM_PIN, NETWORK_APN (never in the repository)
+#include <Preferences.h>
+
+// The SIM's PIN, used only if the SIM's PIN lock is on (Cyta's default, printed on the SIM's card).
+#define SIM_PIN "1234"
+// Mobile data APN. "" lets the network decide; if mobile data won't turn on, ask Cyta for the APN.
+#define NETWORK_APN ""
 
 // Board pins, from LilyGO's utilities.h (LILYGO_T_SIM7670G_S3)
 #define MODEM_TX_PIN 11
@@ -34,7 +39,73 @@ const char *PUBLISHABLE_KEY = "sb_publishable_rwnJp_UfY78nMDSFROb3jQ_althKJEv";
 const bool KEY_IN_ADDRESS = false;
 
 TinyGsm modem(SerialAT);
+Preferences settings;
+String trackerKey;
 int failuresInARow = 0;
+
+// ---------- Tracker key (typed over USB, saved on the board) ----------
+
+// Reads one line typed in the serial window, showing * for each character.
+String readLine() {
+  String line;
+  while (true) {
+    while (!Serial.available()) delay(10);
+    char c = Serial.read();
+    if (c == '\r' || c == '\n') {
+      if (line.length() > 0) break;
+      continue;
+    }
+    if ((c == 8 || c == 127) && line.length() > 0) {  // backspace
+      line.remove(line.length() - 1);
+      Serial.print("\b \b");
+    } else if (c >= 32 && c < 127) {
+      line += c;
+      Serial.print('*');
+    }
+  }
+  Serial.println();
+  line.trim();
+  return line;
+}
+
+void askForKey() {
+  while (true) {
+    Serial.println("Type the tracker key (exactly as set in Supabase, no < >) and press Enter:");
+    String key = readLine();
+    if (key.length() < 8) { Serial.println("That's too short to be the key. Try again."); continue; }
+    settings.putString("key", key);
+    trackerKey = key;
+    Serial.printf("Saved. (%d characters, starts with \"%s...\")\n", key.length(), key.substring(0, 3).c_str());
+    return;
+  }
+}
+
+// Uses the saved key; asks for it if there is none. Typing "key" + Enter in the first
+// 10 seconds after start-up lets you replace it (e.g. after a "wrong tracker key" message).
+void loadTrackerKey() {
+  settings.begin("tracker", false);
+  trackerKey = settings.getString("key", "");
+  if (trackerKey.length() == 0) {
+    Serial.println("No tracker key saved yet.");
+    askForKey();
+    return;
+  }
+  Serial.println("Tracker key saved. To change it, type key and press Enter within 10 seconds.");
+  String typed;
+  unsigned long start = millis();
+  while (millis() - start < 10000) {
+    while (Serial.available()) {
+      char c = Serial.read();
+      if (c == '\r' || c == '\n') {
+        if (typed.equalsIgnoreCase("key")) { askForKey(); return; }
+        typed = "";
+      } else {
+        typed += c;
+      }
+    }
+    delay(10);
+  }
+}
 
 // ---------- Modem start-up ----------
 
@@ -70,7 +141,7 @@ void unlockSim() {
     SimStatus sim = modem.getSimStatus();
     if (sim == SIM_READY) { Serial.println("SIM: ready"); return; }
     if (sim == SIM_LOCKED) {
-      if (strlen(SIM_PIN) == 0) { Serial.println("SIM: locked, and no SIM_PIN in secrets.h"); }
+      if (strlen(SIM_PIN) == 0) { Serial.println("SIM: locked, and no SIM_PIN set in the program"); }
       else {
         Serial.println("SIM: locked, entering PIN");
         modem.simUnlock(SIM_PIN);
@@ -147,7 +218,7 @@ int sendReport() {
   int battery = batteryPercent();
 
   // No fix: send null so the site shows "Live location unavailable" instead of an old position.
-  char body[200];
+  char body[320];
   char latText[16] = "null", lonText[16] = "null", batteryText[8] = "null";
   if (hasFix) {
     snprintf(latText, sizeof latText, "%.6f", lat);
@@ -155,7 +226,7 @@ int sendReport() {
   }
   if (battery >= 0) snprintf(batteryText, sizeof batteryText, "%d", battery);
   snprintf(body, sizeof body, "{\"device_key\":\"%s\",\"lat\":%s,\"lng\":%s,\"battery\":%s}",
-           TRACKER_KEY, latText, lonText, batteryText);
+           trackerKey.c_str(), latText, lonText, batteryText);
 
   String url = REPORT_URL;
   if (KEY_IN_ADDRESS) url += String("?apikey=") + PUBLISHABLE_KEY;
@@ -187,7 +258,7 @@ int sendReport() {
   }
   failuresInARow++;
   if (code == 401) Serial.println("  -> 401: the apikey didn't arrive. Set KEY_IN_ADDRESS to true.");
-  if (code == 403) Serial.println("  -> 403: wrong tracker key. Check TRACKER_KEY in secrets.h.");
+  if (code == 403) Serial.println("  -> 403: wrong tracker key. Restart the tracker and type key within 10 s to re-enter it.");
   if (code == 401 || code == 403) return 300;  // keys wrong: don't hammer the server
   // No connection or server error: wait longer each time (30 s, 60 s, ... up to 5 min).
   return min(30 * failuresInARow, 300);
@@ -199,6 +270,7 @@ void setup() {
   Serial.begin(115200);
   delay(2000);
   Serial.println("\nDorm Shuttle tracker starting");
+  loadTrackerKey();
   SerialAT.begin(115200, SERIAL_8N1, MODEM_RX_PIN, MODEM_TX_PIN);
   powerOnModem();
   unlockSim();
