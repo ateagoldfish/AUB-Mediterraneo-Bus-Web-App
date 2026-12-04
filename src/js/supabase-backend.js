@@ -17,7 +17,13 @@ function headers(token) {
   };
 }
 
+// Give up after this long, so a network that silently blocks the server shows
+// "Can't reach the bus service" instead of hanging for minutes.
+const TIMEOUT_MS = 15000;
+
 async function request(path, { method = 'GET', body, token, prefer } = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   let res;
   try {
     res = await fetch(`${config.supabaseUrl}${path}`, {
@@ -25,9 +31,12 @@ async function request(path, { method = 'GET', body, token, prefer } = {}) {
       headers: { ...headers(token), ...(prefer ? { Prefer: prefer } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: 'no-store',
+      signal: controller.signal,
     });
   } catch {
     throw new ApiError('network');
+  } finally {
+    clearTimeout(timer);
   }
   if (res.status === 401 || res.status === 403) throw new ApiError(token ? 'session' : 'failed');
   if (res.status === 429) throw new ApiError('rate_limited', { retryAfter: Number(res.headers.get('Retry-After')) || 300 });
