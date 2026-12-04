@@ -4,7 +4,7 @@
 > It only ever describes the **present state**. When something changes, edit it in place; the reasoning and history
 > belong in [`DECISIONS.md`](DECISIONS.md). Items marked **(proposed)** are not yet confirmed — see the linked decision.
 
-_Last updated: 2026-12-03_
+_Last updated: 2026-12-04_
 
 ---
 
@@ -380,7 +380,7 @@ The dean agreed verbally (2026-10-22). Before going live, get written agreement 
 |---|---|
 | `index.html` | Student page |
 | `admin/index.html` | Admin page |
-| `privacy.html`, `404.html` | Privacy notice, "page not found" |
+| `privacy.html`, `terms.html`, `404.html` | Privacy Policy, Terms of Service (with the disclaimer), "page not found" (D-040) |
 | `sw.js`, `manifest.webmanifest` | Offline support and "add to home screen" (PWA) |
 | `src/config.js` | Settings: Supabase address and public key, thresholds. Empty Supabase address = demo mode |
 | `src/strings/en.json` | **All** text shown to users |

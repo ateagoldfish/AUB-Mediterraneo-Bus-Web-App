@@ -315,7 +315,9 @@ async function pollPosition() {
     if (err.code === 'wrong') {
       const worked = storageGet(PASS_OK_KEY);
       forgetPasscode();
-      showPasscodeForm(worked ? t('pass.changed') : t('pass.wrong'));
+      // Point to the registrar's email only once the registrar actually sends it (config.registrarEmails).
+      const registrar = config.registrarEmails;
+      showPasscodeForm(worked ? t(registrar ? 'pass.changed' : 'pass.changedShort') : t(registrar ? 'pass.wrong' : 'pass.wrongShort'));
     } else if (err.code === 'rate_limited') {
       storageRemove(PASS_KEY);
       showPasscodeForm(t('pass.tooMany', { min: Math.max(1, Math.ceil(err.retryAfter / 60)) }));
@@ -398,6 +400,7 @@ async function start() {
   }
 
   addRevealButtons();
+  $('pass-help').hidden = !config.registrarEmails;
   initMap();
   restoreSavedData();
   if (state.data) renderAll();

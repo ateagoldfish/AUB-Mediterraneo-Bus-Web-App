@@ -44,9 +44,16 @@ export function clockTime(isoOrDate) {
   return fromMinutes(cyprusNow(d).minutes);
 }
 
+// "12 sec", "5 min", "3 h 20 min", "1 day", "4 days"
 export function agoText(seconds) {
   const s = Math.max(0, Math.round(seconds));
-  return s < 60 ? t('ago.seconds', { n: s }) : t('ago.minutes', { n: Math.round(s / 60) });
+  if (s < 60) return t('ago.seconds', { n: s });
+  const minutes = Math.round(s / 60);
+  if (minutes < 60) return t('ago.minutes', { n: minutes });
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return t('ago.hours', { h: hours, m: minutes % 60 });
+  const days = Math.floor(hours / 24);
+  return days === 1 ? t('ago.day') : t('ago.days', { n: days });
 }
 
 // Service hours: { "1": { start: "07:30", end: "22:30" }, ... } keyed by weekday; missing day = no service.

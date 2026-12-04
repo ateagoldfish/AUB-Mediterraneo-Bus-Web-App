@@ -2,6 +2,8 @@
 
 > A snapshot of `src/strings/en.json` for reviewing the wording (D-029). After changes are made, this file is regenerated, so the numbers can change.
 
+> A snapshot of `src/strings/en.json` for reviewing the wording (D-029). After changes are made, this file is regenerated, so the numbers can change.
+
 Every piece of text on the site (from `src/strings/en.json`), numbered and grouped by screen.
 
 **How to use:** reply with the number and your new wording, e.g. `#20: Can't find the bus right now.` Anything you don't mention stays as it is.

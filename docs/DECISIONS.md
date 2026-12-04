@@ -53,6 +53,7 @@
 | [D-037](#d-037) | Legal document outlines; clear the stored position when it's stale | Decided |
 | [D-038](#d-038) | Old wrong-passcode records deleted on schedule, not only on the next attempt | Proposed |
 | [D-039](#d-039) | Logo: a shuttle driving out of a ring | Decided |
+| [D-040](#d-040) | Team's own wording; Terms page; registrar messages behind a switch | Decided |
 
 ---
 
@@ -590,3 +591,20 @@
 - **Where:** `src/img/logo.svg`, shown in a white circle in the header; `src/img/icon.svg` and the `icon-*.png` files
   for the browser tab and home screen. The map's bus marker keeps its simple white bus glyph, which reads better
   inside the maroon pin.
+
+<a id="d-040"></a>
+## D-040 — Team's own wording; Terms page; registrar messages behind a switch
+- **Date:** 2026-12-04 · **Status:** Decided
+- **Wording:** the team rewrote the site's text (D-029); applied to `src/strings/en.json`. Kept as before, pending the
+  team: five lines whose new wording would have changed their meaning (#86 demo reset, #99 unconfirmed admin
+  account, #139/#140 missing message/delay errors, #189 "no networks blocked"). "Passcode" is now "password"
+  throughout, as in the team's wording.
+- **Privacy Policy and Terms:** the privacy page now shows the team's Privacy Policy (2 Dec version, with
+  "on-platform notifications"); a new **Terms of Service** page (`terms.html`) shows their Terms and Disclaimer.
+  Both are linked in the footer.
+- **Registrar emails:** the registrar hasn't agreed to email the student password, so messages pointing to it are
+  hidden while `registrarEmails` in `src/config.js` is `false`. Shorter versions are shown instead ("Password
+  incorrect"). Set it to `true` once the registrar sends the password.
+- **Time display:** "last reported" times now show hours and days ("19 h 22 min", "4 days") instead of "1162 min".
+- **Requests to the server** give up after 15 s, so a network that silently blocks the database shows "cannot be
+  reached" instead of hanging.

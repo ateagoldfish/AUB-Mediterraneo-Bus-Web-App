@@ -618,7 +618,7 @@ function renderTravel() {
     const count = saved?.measured_count ?? 0;
     const inUse = count >= MIN_MEASURED_TRIPS && saved?.measured_avg;
     const status = inUse ? t('admin.travel.measured', { min: Math.round(saved.measured_avg), count })
-      : count > 0 ? t('admin.travel.measuring', { count, n: MIN_MEASURED_TRIPS })
+      : count > 0 ? t('admin.travel.measuring', { count, n: MIN_MEASURED_TRIPS, min: Math.round(saved.measured_avg ?? 0) })
         : t('admin.travel.notMeasured');
     const id = `travel-${from}-${to}`;
     return el('div', { class: 'travel-row' },

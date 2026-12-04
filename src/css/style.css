@@ -280,6 +280,11 @@ input::-webkit-date-and-time-value { text-align: left; }
 
 .page-narrow { max-width: 680px; }
 .page-narrow h1 { font-size: 1.6rem; margin: 8px 0 16px; }
+.legal h2 { font-size: 1.1rem; margin: 20px 0 6px; }
+.legal h2:first-of-type { margin-top: 8px; }
+.legal h3 { font-size: 0.95rem; margin: 14px 0 4px; }
+.legal ul { margin: 4px 0 10px; padding-left: 1.3em; }
+.legal li { margin: 2px 0; }
 
 /* ---------- Admin ---------- */
 
@@ -295,8 +300,9 @@ input::-webkit-date-and-time-value { text-align: left; }
 .admin-nav::-webkit-scrollbar { display: none; }
 .admin-nav a {
   flex: none; padding: 6px 12px; border-radius: 9999px; border: 1.5px solid var(--line); background: #fff;
-  text-decoration: none; font-weight: 600; font-size: 0.875rem; color: var(--ink);
+  text-decoration: none; font-weight: 600; font-size: 0.875rem; color: var(--ink); white-space: nowrap;
 }
+@media (max-width: 420px) { .admin-nav { gap: 4px; } .admin-nav a { padding: 6px 9px; font-size: 0.8rem; } }
 .admin-nav a.active { background: var(--maroon); border-color: var(--maroon); color: #fff; }
 @media (hover: hover) { .admin-nav a:not(.active):hover { border-color: var(--maroon); color: var(--maroon); } }
 .admin-section { scroll-margin-top: 64px; margin-bottom: 28px; }

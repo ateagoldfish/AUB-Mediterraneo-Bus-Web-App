@@ -4,9 +4,9 @@
 // Files are served from the copy and refreshed in the background, so a new
 // version appears on the next visit after it is published.
 
-const CACHE = 'dormshuttle-v9';
+const CACHE = 'dormshuttle-v10';
 const FILES = [
-  './', './index.html', './privacy.html', './404.html', './manifest.webmanifest',
+  './', './index.html', './privacy.html', './terms.html', './404.html', './manifest.webmanifest',
   './src/config.js', './src/strings/en.json', './src/css/style.css',
   './src/js/app.js', './src/js/api.js', './src/js/errors.js', './src/js/i18n.js', './src/js/time.js',
   './src/js/timetable.js', './src/js/page.js', './src/js/demo-backend.js', './src/js/demo-data.js',

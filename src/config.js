@@ -21,6 +21,10 @@ export const config = {
   trackerStaleSeconds: 180,  // admin warning when the tracker is quiet in service hours
   lowBatteryPercent: 20,
   minPasscodeLength: 8,
+
+  // Whether the registrar emails the student password. While false, the messages that point
+  // students to the registrar's email are hidden (the shorter versions are shown instead).
+  registrarEmails: false,
 };
 
 export const demoMode = !config.supabaseUrl;
