@@ -2,15 +2,13 @@
 
 > A snapshot of `src/strings/en.json` for reviewing the wording (D-029). After changes are made, this file is regenerated, so the numbers can change.
 
-> A snapshot of `src/strings/en.json` for reviewing the wording (D-029). After changes are made, this file is regenerated, so the numbers can change.
-
 Every piece of text on the site (from `src/strings/en.json`), numbered and grouped by screen.
 
 **How to use:** reply with the number and your new wording, e.g. `#20: Can't find the bus right now.` Anything you don't mention stays as it is.
 
 - ✍️ = a longer sentence: the ones most worth putting in your own words.
 - Words in `{curly brackets}` are filled in by the site (a time, a number, a stop name). Keep them, but you can move them around in the sentence.
-- The privacy page (#91) should match your Privacy Policy document; you can just say "use my policy" and send it.
+- The Privacy Policy and Terms pages show your own documents; send updated versions to replace them.
 
 
 ## Everywhere (header, footer)
@@ -19,446 +17,456 @@ Every piece of text on the site (from `src/strings/en.json`), numbered and group
 
 **#2** Campus ⇄ Dorms  
 
-**#3 ✍️** Student project — not an official university service.  
+**#3 ✍️** This service is a student-built platform, not an official university resource  
 
-**#4** Privacy  
+**#4** Privacy Policy  
 
-**#5** Loading…  
+**#5** Terms of Service  
+
+**#6** Loading…  
 
 
 ## Student page — section titles
 
-**#6** Live map  
+**#7** Live map  
 
-**#7** Next bus  
+**#8** Next bus  
 
-**#8** Today's timetable  
+**#9** Today’s bus schedule  
 
-**#9** Service hours  
+**#10** Service hours  
 
 
 ## Student page — connection problems
 
-**#10** You're offline.  
+**#11** You are offline  
 
-**#11 ✍️** Can't reach the bus service right now. Retrying…  
+**#12** The bus service cannot be reached. Retrying…  
 
-**#12** Showing information saved {time}.  
+**#13** Displayed data saved {time}  
 
-**#13 ✍️** No saved information yet — connect to the internet to load it.  
+**#14 ✍️** No connection. Connect to the internet to load data onto your device  
 
 
 ## Student page — alerts
 
-**#14** Delayed  
+**#15** Delayed  
 
-**#15** Cancelled  
+**#16** Cancelled  
 
-**#16** Notice  
+**#17** Attention  
 
-**#17** ~{min} min late  
+**#18** Running ~{min} minutes late  
 
-**#18** Until {time}  
+**#19** Until {time}  
 
-**#19** Affects all remaining runs today  
+**#20** Change applies to all remaining routes today  
 
 
 ## Student page — map and live bus
 
-**#20 ✍️** Map unavailable right now. The timetable below still works.  
+**#21 ✍️** Map unavailable. Refer to the timetable to plan your journey  
 
-**#21** Bus  
+**#22** Bus  
 
-**#22** © OpenStreetMap contributors  
+**#23** © OpenStreetMap contributors  
 
-**#23** Updated {ago} ago  
+**#24** Updated {ago} ago  
 
-**#24** Last seen {ago} ago — live signal weak  
+**#25** Weak signal | Last seen {ago} ago  
 
-**#25 ✍️** Live location unavailable right now. The timetable is still valid.  
+**#26 ✍️** Live location unavailable. Refer to the timetable to plan your journey  
 
-**#26** Bus not in service right now.  
+**#27** Bus not in service right now.  
 
-**#27** Bus not in service. Service resumes {when}.  
+**#28 ✍️** Bus currently not in service. Service will resume {when}  
 
-**#28** Live tracking is unavailable right now.  
+**#29** Live tracking unavailable  
 
-**#29** Checking for the bus…  
+**#30** Checking for bus…  
 
-**#30 ✍️** Runs marked “not on map” use a different vehicle and won't show on the live map.  
+**#31 ✍️** Routes marked ‘Not on map’ will not appear on the live map, as they are completed on another vehicle  
 
 
 ## Student page — passcode box
 
-**#31** Enter the passcode to see the bus  
+**#32** Enter student password  
 
-**#32 ✍️** The passcode was sent to students by the registrar.  
+**#33 ✍️** Check emails from the registrar for the student password  
 
-**#33** Passcode  
+**#34** Student password  
 
-**#34** Show the bus  
+**#35** See bus  
 
-**#35 ✍️** That passcode isn't right. Check the registrar's email.  
+**#36 ✍️** Password incorrect. Contact the registrar if you cannot find the student password  
 
-**#36 ✍️** The passcode has changed. Enter the new one from the registrar's email.  
+**#37** Password incorrect  
 
-**#37 ✍️** Too many wrong passcodes from this network. Try again in {min} min.  
+**#38 ✍️** The student password has been changed. The new password can be found in an email from the registrar  
 
-**#38** Forget passcode on this device  
+**#39** The student password has been changed  
 
-**#39** Show passcode  
+**#40 ✍️** You have reached the limit of access attempts. This timeout will be lifted in {min} min  
 
-**#40** Hide passcode  
+**#41** Forget password  
+
+**#42** View password  
+
+**#43** Hide password  
 
 
 ## Student page — next bus and timetable
 
-**#41** To campus  
+**#44** Route to campus  
 
-**#42** To dorms  
+**#45** Route to dorms  
 
-**#43** No more runs today.  
+**#46** No more routes today  
 
-**#44** from {stop}  
+**#47** from {stop}  
 
-**#45** in {min} min  
+**#48** in {min} min  
 
-**#46** in {h} h {min} min  
+**#49** in {h} h {min} min  
 
-**#47** now  
+**#50** Arriving  
 
-**#48** Delayed ~{min} min (was {time})  
+**#51** Delayed ~{min} min (was {time})  
 
-**#49** Cancelled  
+**#52** Route cancelled  
 
-**#50** not on map  
+**#53** not on map  
 
-**#51 ✍️** No fixed timetable at the moment. Use the live map to see where the bus is.  
+**#54** No fixed schedule available at the moment  
 
-**#52** No runs scheduled today.  
+**#55** No routes scheduled for today  
 
-**#53** Other days  
+**#56** See schedule for next few days  
 
-**#54** To campus  
+**#57** To campus  
 
-**#55** To dorms  
+**#58** To dorms  
 
 
 ## Student page — service hours
 
-**#56** No service  
+**#59** No service  
 
-**#57** Service hours have not been set.  
+**#60** No service hours set  
 
 
 ## Day names and time words
 
-**#58** Sunday  
+**#61** Sunday  
 
-**#59** Monday  
+**#62** Monday  
 
-**#60** Tuesday  
+**#63** Tuesday  
 
-**#61** Wednesday  
+**#64** Wednesday  
 
-**#62** Thursday  
+**#65** Thursday  
 
-**#63** Friday  
+**#66** Friday  
 
-**#64** Saturday  
+**#67** Saturday  
 
-**#65** Sun  
+**#68** Sun  
 
-**#66** Mon  
+**#69** Mon  
 
-**#67** Tue  
+**#70** Tue  
 
-**#68** Wed  
+**#71** Wed  
 
-**#69** Thu  
+**#72** Thu  
 
-**#70** Fri  
+**#73** Fri  
 
-**#71** Sat  
+**#74** Sat  
 
-**#72** {n} s  
+**#75** {n} sec  
 
-**#73** {n} min  
+**#76** {n} min  
 
-**#74** today at {time}  
+**#77** {h} h {m} min  
 
-**#75** tomorrow at {time}  
+**#78** 1 day  
 
-**#76** {day} at {time}  
+**#79** {n} days  
+
+**#80** today at {time}  
+
+**#81** tomorrow at {time}  
+
+**#82** {day} at {time}  
 
 
 ## Demo mode bar (only shown in demo mode)
 
-**#77** Demo mode  
+**#83** Demo mode  
 
-**#78** Simulate  
+**#84** Simulate  
 
-**#79** Bus running (live)  
+**#85** Tracker is live  
 
-**#80** Use real service hours  
+**#86** Use real service hours  
 
-**#81** Weak signal (2 min old)  
+**#87** Weak signal (2 min old)  
 
-**#82** Signal lost (15 min old)  
+**#88** Signal lost (15 min old)  
 
-**#83** Outside service hours  
+**#89** Outside of service hours  
 
-**#84** Server unreachable  
+**#90** Server cannot be reached  
 
-**#85 ✍️** Student passcode: {student} · Admin page: /admin, passcode: {admin}  
+**#91 ✍️** Student password: {student} · Admin password: /admin, {admin}  
 
-**#86** Reset demo data  
+**#92** Reset demo data  
 
 
-## Page not found and privacy pages
+## Page not found, Privacy Policy and Terms pages
 
-**#87** Page not found  
+**#93** Page not found  
 
-**#88** That page doesn't exist.  
+**#94** This page does not exist  
 
-**#89** Go to the timetable  
+**#95** Go to timetable  
 
-**#90** Privacy  
+**#96** Privacy Policy  
 
-**#91 ✍️** The whole privacy page (paragraphs):
+**#97 ✍️** The whole privacy page (paragraphs):
 
-  This site collects **no personal data about students**. There are no accounts, no email addresses, no analytics and no tracking cookies.
+  <em>Last edited 02 December 2026</em>
 
-  **Passcode.** The passcode you enter is saved only in your own browser so you don't have to type it again. It is sent to our server only to check it.
+  In the following document are listed the limitations, clarifications and data collection and outreach information concerning the Dorm Shuttle Tracking WebApp.<h2>1. Brief WebApp overview</h2>The Dorm Shuttle Tracking WebApp is an online resource built by students at AUB Mediterraneo to reduce difficulties associated with student transportation between the campus and student dorms. This project entails a live bus tracker placed on the shuttle, helping students see a dynamic map of any potential delays, or deviations from the usual schedule. The WebApp will additionally include an updated timetable of future bus trips, as well as on-platform notifications for when said schedule gets altered.<h2>2. Data collected</h2><h3>2.1 Student data</h3>The following data is collected/not collected:<ul><li>Technical request logs for WebApp access, and map viewing (IP address, browser type)</li><li>IP addresses of incorrect password logs stored for 20 minutes</li><li>Names, IDs, email addresses or phone numbers are NOT stored, or collected</li></ul><h3>2.2 Bus data</h3><ul><li>Latest bus position submitted by the tracker, retained and displayed on the WebApp interface when tracking is enabled. This includes latitude, longitude, speed and direction</li><li>Time at which said position record was taken</li><li>Tracker battery level, and ‘last seen’ timestamp, at last record</li></ul><h3>2.3 University data</h3><ul><li>Added administrator email and associated password, stored hashed and unreadable</li><li>University-set student password, stored hashed and unreadable</li><li>Offline copies of the timetable, and password are saved to students’ devices</li><li>Admin-added schedule details:<ul><li>Timetable</li><li>Update alerts</li><li>Service hours</li></ul></li></ul><h3>2.4 Storage of derived data</h3><ul><li>Non-identifying records:<ul><li>Travel-time averages per stop pair</li><li>Trip count</li></ul></li></ul><h2>3. Storage location</h2>Third-party resources:<ul><li>Supabase: Database in EU, Frankfurt</li><li>Hosted by CloudFlare</li><li>OpenStreetMap: Online map utilised for purposes of this project</li></ul><h2>4. User rights</h2>Users may request all data held on them, for the purposes of correction and deletion. If a user believes their data has been misused, they may complain to the Commissioner for Personal Data Protection (Cyprus).<h2>5. Contact and changes</h2>Contact address: <a href="mailto:dormshuttle@proton.me">dormshuttle@proton.me</a>
 
-  **Bus location.** A GPS device on the bus sends its position. Only the latest position is stored — no history of where the bus has been. The position is shown only during service hours and never while live tracking is switched off.
+  The Privacy Policy or the Terms and Conditions may be updated according to the services provided, or in the case of the change of ownership.
 
-  **Travel times.** To estimate arrival times, the site keeps an average of how long the bus takes between stops, and how many trips that average is based on. Individual trips are not stored.
+**#98** Back to timetable  
 
-  **Map.** Map images are loaded from OpenStreetMap, which receives your IP address when loading them, as with any website.
+**#99** Terms of Service  
 
-  **Hosting.** The site is hosted on Cloudflare and its data is stored with Supabase in the EU.
-
-**#92** Back to the timetable  
+**#100 ✍️** <p><em>Last edited 02 December 2026</em></p><h2>1. Disclaimer</h2><ul><li>This service is as of now a student project, rather than an official university resource. In the case of the university’s adoption of this platform, these conditions are subject to change to reflect the university’s updated guidelines.</li><li>All information displayed on the platform is tentative and may be delayed, unavailable, or not entirely accurate. The university does not take liability for the quality of the data displayed</li></ul><h2>2. Limitations</h2><ul><li>This service may be discontinued at any point</li><li>Errors, delays, or unavailability are all possible in data displayed by the platform</li><li>Much of the displayed data is estimated or averaged</li><li>This resource is not responsible for missed buses, or other related inconveniences</li></ul><h2>3. Misuse</h2><p>While using said resource, students are expected not to:</p><ul><li>Attempt to break or overload the WebApp</li><li>Access or attempt to access elements blocked from the student body</li><li>Distribute the student viewing password to third parties in any way</li></ul><p>Other, non-university users may not:</p><ul><li>Attempt to break or overload the WebApp</li><li>Access or attempt to access elements reserved for student or administrator use</li></ul><h2>4. Data collection and inquiries</h2><p>All data collected or otherwise is subject to the storage and gathering as expressed in the <a href="privacy.html">Privacy Policy</a>. Contact <a href="mailto:dormshuttle@proton.me">dormshuttle@proton.me</a> for inquiries concerning this service.</p><h2>Disclaimer</h2><ul><li>The Bus Tracker WebApp (as of now) is not an official university service, and was created by a group of students</li><li>Times, and locations displayed may be inaccurate, delayed, estimated or averaged</li><li>In the case of student-initiated password-sharing to third parties, or cyberattacks, the team cannot be held liable for any caused damage</li></ul>  
 
 
 ## Admin page — general, login and connection
 
-**#93** Admin  
+**#101** Admin  
 
-**#94** Log out  
+**#102** Log out  
 
-**#95** Admin login  
+**#103** Admin login  
 
-**#96** Admin passcode  
+**#104** Enter admin password  
 
-**#97** Log in  
+**#105** Log in  
 
-**#98** That admin passcode isn't right.  
+**#106** Password incorrect  
 
-**#99 ✍️** The passcode is right, but the admin account isn't confirmed yet. Confirm it in Supabase (Authentication → Users).  
+**#107 ✍️** The passcode is right, but the admin account isn't confirmed yet. Confirm it in Supabase (Authentication → Users).  
 
-**#100** Too many attempts. Try again in {min} min.  
+**#108** Attempt limit reached. Resets in {min} min  
 
-**#101 ✍️** You've been logged out. Log in again — your unsaved changes are still on the page.  
+**#109 ✍️** You have been logged out. Your unsaved changes remain on the page  
 
-**#102 ✍️** Not saved — check your connection and try again. Your changes are still on the page.  
+**#110 ✍️** Page not updated. Check your connection and try again. All unsaved changes are still on the page  
 
-**#103** Saved.  
+**#111** Saved successfully  
 
-**#104 ✍️** Can't reach the server. Retrying every 30 seconds…  
+**#112** Can’t reach server. Retrying…  
 
-**#105 ✍️** You're offline. Changes can't be saved until the connection is back.  
+**#113 ✍️** You are offline. Changes cannot be saved until the connection is restored  
 
-**#106 ✍️** Can't reach the server. Check your connection and try again.  
+**#114** Can’t reach server. Check your connection  
 
-**#107** Saving…  
+**#115** Saving…  
 
-**#108** View student page  
+**#116** View student page  
 
-**#109** Alerts  
+**#117** Alerts  
 
-**#110** Hours  
+**#118** Hours  
 
-**#111** Timetable  
+**#119** Timetable  
 
-**#112** Passcodes  
+**#120** Reset passwords  
 
 
 ## Admin page — tracker status
 
-**#113** Tracker reported {ago} ago.  
+**#121** Tracker last reported {ago} ago  
 
-**#114** Tracker hasn't reported for {ago}.  
+**#122** Tracker has not reported for {ago}  
 
-**#115** The tracker hasn't reported yet.  
+**#123** Tracker has not reported yet  
 
-**#116** Battery {pct}%.  
+**#124** Tracker Battery {pct}%  
 
-**#117 ✍️** Tracker battery low ({pct}%) — charge it soon.  
+**#125 ✍️** Low tracker battery: {pct}%. The device will power off shortly  
 
 
 ## Admin page — live tracking ON/OFF switch
 
-**#118** Live tracking  
+**#126** Live tracking  
 
-**#119** ON  
+**#127** ON  
 
-**#120** OFF  
+**#128** OFF  
 
-**#121 ✍️** On: students can see the bus during service hours.  
+**#129 ✍️** On: Tracker available for student viewing during service hours  
 
-**#122 ✍️** Off: students can't see the bus, and its location isn't being recorded.  
+**#130 ✍️** Off: Tracker not available for student viewing. Location not recorded  
 
-**#123 ✍️** Off until {when}: students can't see the bus, and its location isn't being recorded.  
+**#131 ✍️** Off until {when}: Location not displayed or recorded until selected time  
 
-**#124 ✍️** If you turn it off, turn it back on automatically at (optional)  
+**#132 ✍️** Turn tracker back on automatically (optional)  
 
-**#125 ✍️** Use this in an emergency, or when the bus is rented out. Students stop seeing the bus within about 10 seconds.  
+**#133 ✍️** Emergency switch: overrides all other settings  
 
 
 ## Admin page — alerts
 
-**#126** Active alerts  
+**#134** Active alerts  
 
-**#127** No active alerts.  
+**#135** No active alerts.  
 
-**#128** Publish an alert  
+**#136** Publish alert  
 
-**#129** Type  
+**#137** Type  
 
-**#130** Delay (minutes)  
+**#138** Delay (minutes)  
 
-**#131** Message to students  
+**#139** Publish message  
 
-**#132 ✍️** e.g. Traffic on the coast road — running about 15 minutes late.  
+**#140** Send students a message about any changes  
 
-**#133** Which runs?  
+**#141** Routes affected  
 
-**#134** All remaining runs today  
+**#142** All remaining trips today  
 
-**#135** No runs today to choose from.  
+**#143** No routes planned for today  
 
-**#136** Remove automatically at  
+**#144** Remove automatically at  
 
-**#137** Publish  
+**#145** Publish  
 
-**#138** Clear  
+**#146** Clear  
 
-**#139** Write a message for students.  
+**#147** Write a message for students.  
 
-**#140** Enter the delay in minutes.  
+**#148** Enter the delay in minutes.  
 
 
 ## Admin page — service hours
 
-**#141** Service hours  
+**#149** Service hours  
 
-**#142 ✍️** The live bus is only shown during these hours. Leave a day empty if there is no service.  
+**#150 ✍️** Times at which live bus location will typically be shown  
 
-**#143** From  
+**#151** From  
 
-**#144** To  
+**#152** To  
 
-**#145** Save service hours  
+**#153** Save service hours  
 
-**#146 ✍️** {day}: enter both times, with “From” before “To”.  
+**#154** Enter values for ‘from’ and ‘to’ for {day}  
 
 
 ## Admin page — timetable editor
 
-**#147 ✍️** Optional. Pick a day to see its runs, and tap a run to change it. For each run, tap the stops in the order the bus visits them and type the time at the first stop. The other times are estimated from the travel times further down, and you can type over any of them.  
+**#155 ✍️** Field optional. Select a day to view the routes and tap to change them. Times are estimated from previous runs, but may also be altered  
 
-**#148 ✍️** No timetable entered. Students see the live map and service hours instead.  
+**#156** No timetable added  
 
-**#149** Days  
+**#157** Days  
 
-**#150** Note  
+**#158** Note  
 
-**#151** On live map  
+**#159** On live map  
 
-**#152** Add a run  
+**#160** Add route  
 
-**#153** No runs on {day}.  
+**#161** No routes added on {day}  
 
-**#154** No stops chosen yet  
+**#162** No stops selected  
 
-**#155 ✍️** This run happens on every ticked day. Changes apply to all of them.  
+**#163** Changes will be applied to all selected  
 
-**#156 ✍️** Stops: tap them in the order the bus visits them  
+**#164** Tap stops in order of arrival  
 
-**#157** Times  
+**#165** Times  
 
-**#158 ✍️** Grey times are estimates from the travel times. Type over one to set it yourself.  
+**#166 ✍️** Estimated arrival times marked in grey and may be changed  
 
-**#159** Done  
+**#167** Done  
 
-**#160 ✍️** The highlighted run needs at least two stops.  
+**#168** A route needs at least two stops  
 
-**#161** Duplicate  
+**#169** Duplicate  
 
-**#162** Delete  
+**#170** Delete  
 
-**#163** Save timetable  
+**#171** Save timetable  
 
-**#164 ✍️** You have unsaved changes — press “Save timetable”.  
+**#172 ✍️** Some edits have not been saved. Press “save timetable” to save changes  
 
-**#165** Clear whole timetable  
+**#173** Clear all scheduled  
 
-**#166** Delete every run in the timetable?  
+**#174** Remove all scheduled routes?  
 
-**#167** The highlighted run needs at least one day.  
+**#175 ✍️** Highlighted route must apply to at least one day  
 
-**#168 ✍️** Type the time at {stop} for the highlighted run.  
+**#176** Enter time at {stop} for selected  
 
-**#169** “{value}” isn't a time like 08:30.  
+**#177** Entered value invalid  
 
-**#170 ✍️** In the highlighted run, the time at {stop} is earlier than at the stop before it.  
+**#178 ✍️** Route times invalid in selected. Time at {stop} earlier than previous stop  
 
 
 ## Admin page — travel times
 
-**#171** Travel times  
+**#179** Travel times  
 
-**#172 ✍️** How many minutes the bus takes from one stop to the next. These are used to estimate times in the timetable. Once the tracker has timed a trip {n} times, its average replaces your number.  
+**#180 ✍️** Set approximate times to travel between stops. This value will be replaced by an average, after {n} trips  
 
-**#173** Your estimate (min)  
+**#181** Estimated travel time (min):  
 
-**#174 ✍️** Measured: about {min} min, from {count} trips. This is in use.  
+**#182 ✍️** Average: {min} min | Trip number: {count} trips | Currently in use  
 
-**#175 ✍️** Measured {count} of {n} trips so far. Your number is in use.  
+**#183 ✍️** Average: {min} min | Trip number: {count} trips | Not in use yet. Using estimate provided  
 
-**#176** Not measured yet. Your number is in use.  
+**#184 ✍️** No trips measured yet. Using estimate provided  
 
-**#177** Save travel times  
+**#185** Save travel times  
 
-**#178 ✍️** {from} → {to}: enter minutes from 1 to 180, or leave it empty.  
+**#186 ✍️** {from} → {to}: Enter time (1-180 min). Optional  
 
 
 ## Admin page — passcodes and blocks
 
-**#179** Student passcode  
+**#187** Student password  
 
-**#180 ✍️** After changing it, ask the registrar to send the new passcode to students. The old one stops working immediately.  
+**#188 ✍️** Students must be notified of password changes. New password will become active immediately  
 
-**#181** Admin passcode  
+**#189** Admin password  
 
-**#182** Your own login passcode. Keep it private.  
+**#190** Password to admin page must not be shared  
 
-**#183** New passcode  
+**#191** New password  
 
-**#184** Repeat new passcode  
+**#192** Confirm new password  
 
-**#185** Change passcode  
+**#193** Change password  
 
-**#186 ✍️** Use at least {n} characters — a few words works well.  
+**#194** Min {n} characters  
 
-**#187** The two passcodes don't match.  
+**#195 ✍️** New passwords do not match. Please check for typos  
 
-**#188** Passcode changed.  
+**#196** Password changed successfully  
 
-**#189** No networks are blocked for wrong passcodes.  
+**#197** No networks are blocked for wrong passcodes.  
 
-**#190 ✍️** {n} network(s) blocked after too many wrong passcodes (for example a dorm's Wi-Fi). Blocks lift by themselves within 10 minutes.  
+**#198 ✍️** {n} networks blocked after repeated invalid password entries. Service will be restored for network in 10 minutes  
 
-**#191** Unblock now  
+**#199** Unblock now  
