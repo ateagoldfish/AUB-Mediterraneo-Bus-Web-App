@@ -127,9 +127,9 @@ function renderNext() {
   $('next').replaceChildren(...['to_campus', 'to_dorms'].map((direction) => {
     const run = nextRun(runs, direction);
     const title = el('h3', {}, direction === 'to_campus' ? t('next.toCampus') : t('next.toDorms'));
-    if (!run) return el('div', { class: 'card next-card' }, title, el('p', { class: 'next-sub' }, t('next.none')));
+    if (!run) return el('div', { class: `card next-card ${direction}` }, title, el('p', { class: 'next-sub' }, t('next.none')));
     const wait = run.expected - now.minutes;
-    return el('div', { class: 'card next-card' },
+    return el('div', { class: `card next-card ${direction}` },
       title,
       el('p', { class: `next-time${run.delay ? ' delayed' : ''}` }, run.delay ? fromMinutes(run.expected) : run.first.time),
       run.delay ? el('div', { class: 'next-delay' }, t('next.delayed', { time: run.first.time, min: run.delay })) : null,
@@ -156,8 +156,9 @@ function runList(runs, highlightNext) {
     const list = runs.filter((run) => run.trip.direction === direction);
     if (!list.length) return null;
     const next = highlightNext ? nextRun(runs, direction) : null;
-    return el('div', { class: 'tt-group' },
-      el('h3', {}, t(`tt.direction.${direction}`)),
+    // Each direction gets its own colour (heading band + side stripe) so the two lists can't be confused.
+    return el('div', { class: `tt-group ${direction}` },
+      el('h3', { class: 'tt-heading' }, el('span', { class: 'tt-arrow', 'aria-hidden': 'true' }, '→'), t(`tt.direction.${direction}`)),
       el('ul', { class: 'tt-list' }, list.map((run) => runItem(run, run === next))));
   }).filter(Boolean);
   return groups.length ? groups : [el('p', { class: 'muted' }, t('tt.noneToday'))];

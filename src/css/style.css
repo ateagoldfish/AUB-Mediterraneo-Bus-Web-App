@@ -217,6 +217,8 @@ input::-webkit-date-and-time-value { text-align: left; }
 
 .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
 .next-card { margin-bottom: 0; border-top: 4px solid var(--maroon); }
+.next-card.to_dorms { border-top-color: var(--ink); }
+.next-card.to_dorms .next-time { color: var(--ink); }
 .next-card h3 { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .next-time { font-size: 2rem; font-weight: 800; color: var(--maroon); letter-spacing: -0.02em; margin: 6px 0 0; line-height: 1.1; }
 .next-time.delayed { color: var(--warn); }
@@ -226,8 +228,16 @@ input::-webkit-date-and-time-value { text-align: left; }
 
 /* ---------- Timetable ---------- */
 
-.tt-group + .tt-group { margin-top: 18px; }
-.tt-group h3 { font-size: 1rem; margin-bottom: 8px; }
+.tt-group + .tt-group { margin-top: 22px; }
+/* Direction headings: maroon band for "to campus", dark slate for "to dorms", with a matching stripe down the list. */
+.tt-heading {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 8px 12px; border-radius: 0.5rem;
+  background: var(--maroon); color: #fff; font-size: 1rem; font-weight: 700;
+}
+.tt-arrow { font-weight: 800; }
+.tt-group.to_dorms .tt-heading { background: var(--ink); }
+.tt-group .tt-list { border-left: 4px solid var(--maroon); padding-left: 4px; }
+.tt-group.to_dorms .tt-list { border-left-color: var(--ink); }
 .tt-list { list-style: none; margin: 0; padding: 0; }
 .tt-list li {
   display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
