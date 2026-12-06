@@ -23,6 +23,7 @@ Live site: <https://dorm-shuttle.dormshuttle.workers.dev>
 - [`docs/DECISIONS.md`](docs/DECISIONS.md) — why: decisions, options considered and open debates (append-only log).
 - [`docs/SETUP.md`](docs/SETUP.md) — step by step: Cloudflare, Supabase, going live.
 - [`docs/TRACKER.md`](docs/TRACKER.md) — how the GPS tracker reports its position, and connecting it step by step.
+- [`docs/HANDOVER.md`](docs/HANDOVER.md) — handing the project to the university, step by step.
 - [`docs/LEGAL-OUTLINE.md`](docs/LEGAL-OUTLINE.md) — what the privacy notice, terms, permission letter and driver
   consent should say.
 

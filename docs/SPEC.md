@@ -297,7 +297,7 @@ personal ones ([D-008](DECISIONS.md#d-008)):
 | Hosting | Move static files (any host works) |
 | GPS tracker + SIM | Physical handover; SIM contract moved to university |
 
-A short **handover / operations guide** (how to log in as admin, change the timetable, pause tracking, change the
+The **handover / operations guide** ([`HANDOVER.md`](HANDOVER.md)) (how to log in as admin, change the timetable, pause tracking, change the
 passcode, charge the tracker, replace the SIM, move the tracker to a new bus) is part of the final deliverable.
 
 ## 11. Text and translation
