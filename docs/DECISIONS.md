@@ -54,6 +54,7 @@
 | [D-038](#d-038) | Old wrong-passcode records deleted on schedule, not only on the next attempt | Proposed |
 | [D-039](#d-039) | Logo: a shuttle driving out of a ring | Decided |
 | [D-040](#d-040) | Team's own wording; Terms page; registrar messages behind a switch | Decided |
+| [D-041](#d-041) | Timetable loaded from BUS_TRANSFERS.xlsx by SQL | Decided |
 
 ---
 
@@ -608,3 +609,14 @@
 - **Time display:** "last reported" times now show hours and days ("19 h 22 min", "4 days") instead of "1162 min".
 - **Requests to the server** give up after 15 s, so a network that silently blocks the database shows "cannot be
   reached" instead of hanging.
+
+<a id="d-041"></a>
+## D-041 — Timetable loaded from BUS_TRANSFERS.xlsx by SQL
+- **Date:** 2026-12-06 · **Status:** Decided
+- **Decision:** The timetable is entered with `supabase/timetable.sql`, run once in the Supabase SQL Editor, rather
+  than typed into the admin page by hand. It replaces the test runs. This avoids sharing the admin password and
+  typing 30 runs. Tested on a local copy of the database (30 runs, 2 by coach).
+- **Choices made from the sheet:** coach runs (08:30 from Anavargos, 16:20 from campus, Mon–Thu) are separate runs
+  marked "Not on map"; the sheet's "21:05 Anavargos / 20:15 Tepak" typo is entered as 20:05 / 20:15 (to confirm);
+  weekend runs go via Old Town, which has no map location yet, so it has no marker.
+- **After this,** the admin keeps the timetable up to date from the admin page.
